@@ -483,13 +483,13 @@ button.jrow:hover{color:#fff}
 /* ---- phone ---- */
 .phone2{width:min(340px,100%);margin:0 auto;background:#0b0b0d;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #2b2b30,0 30px 60px #000c;position:relative}
 .phone2::before{content:"";position:absolute;top:16px;left:50%;width:90px;height:22px;margin-left:-45px;background:#000;border-radius:12px;z-index:3}
-.pscr{background:#111;border-radius:30px;overflow:hidden;height:600px;position:relative;display:flex;flex-direction:column}
+.pscr{background:#111;border-radius:30px;overflow:hidden;height:auto;min-height:620px;position:relative;display:flex;flex-direction:column}.pscr>.lock{height:auto;min-height:100%}
 .sbar{position:absolute;top:22px;left:30px;right:30px;display:flex;justify-content:space-between;font:600 12px "Noto Sans KR";color:#fff;z-index:4}
 .lock{height:100%;background:radial-gradient(120% 70% at 50% 0,#33415e,#0e1422 70%);color:#fff;text-align:center;padding:60px 18px 16px;display:flex;flex-direction:column}
 .lt{font:300 64px/1 "Noto Sans KR"}.ld{font-size:14px;color:#cdd5e5;margin:6px 0 16px}
 .nt{background:#ffffff22;backdrop-filter:blur(8px);border-radius:14px;padding:9px 12px;text-align:left;font-size:13px;margin-bottom:6px}.nt b{display:block;font-size:12px;color:#dfe6f5}
 .pdots{display:flex;gap:14px;justify-content:center;margin:auto 0 12px}.pdots i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff}.pdots i.on{background:#fff}
-.kpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px 18px;justify-content:center}
+.kpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px 18px;justify-content:center;padding-bottom:6px}
 .kpad button{width:64px;height:64px;border-radius:50%;background:#ffffff26;color:#fff;font:400 26px "Noto Sans KR";padding:0}
 .home{height:100%;background:linear-gradient(160deg,#2b3550,#121726);padding:70px 22px}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
@@ -548,7 +548,7 @@ button.jrow:hover{color:#fff}
 .mic.live i{background:#ff4d40;border-color:#ffb3ad;box-shadow:0 0 14px #ff4d40}
 .mic.nope{animation:shk .4s}
 .mlab{position:absolute;left:8px;top:6px;font-size:11px;color:#7f8aa8}
-@media(max-width:760px){.pscr{height:560px}.mclient{grid-template-columns:1fr}.camtabs{grid-template-columns:repeat(2,1fr)}.jog .snap{margin-left:0}}
+@media(max-width:760px){.pscr{height:auto;min-height:560px}.lock{padding:52px 14px 14px}.lt{font-size:50px}.ld{margin-bottom:10px}.nt{padding:7px 10px;font-size:12px}.kpad{grid-template-columns:repeat(3,58px);gap:8px 16px}.kpad button{width:58px;height:58px;font-size:23px}.pdots{margin:16px 0 10px}.home,.clist,.mlist,.cbody{min-height:500px}.mclient{grid-template-columns:1fr}.camtabs{grid-template-columns:repeat(2,1fr)}.jog .snap{margin-left:0}}
 /* ---- intro film ---- */
 #v-film{position:fixed;inset:0;z-index:70;background:#05060b}
 .film{position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(90% 70% at 50% 40%,#11162a,#05060b 75%);overflow:hidden}
@@ -1209,7 +1209,7 @@ const R5=R.e5,R18=R.e18,R19=R.e19;
 function pc(el,start){let win=start;
   const icons=[['cal','일정','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','e5'],['mail','메일','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>','e18'],['docs','문서','<path d="M3 6h7l2 2h9v11H3z"/>','e19'],['trash','휴지통','<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>','']];
   const login=()=>{el.innerHTML=`<p style="color:var(--soft);margin:0 0 10px">한서윤의 업무용 노트북. IT 지원팀이 조사용 임시 비밀번호를 발급했습니다.</p><div class="pc"><div class="plog"><div class="pav">한</div><b>한서윤</b><small>S-26051 · 마케팅2팀</small><div class="ppw" id="ppw"></div><button class="pri" id="pclog">IT 임시 비밀번호로 로그인</button><small style="margin-top:6px">IT 티켓 #4471 · 임시 비밀번호 Seun@2026!</small></div></div>`;
-    $('#pclog').onclick=()=>{const t='Seun@2026!';let i=0;const box=$('#ppw');$('#pclog').disabled=true;const h=setInterval(()=>{sfx('type');box.textContent='•'.repeat(++i);if(i>=t.length){clearInterval(h);setTimeout(()=>{box.textContent='환영합니다';sfx('boot');S.pcOK=1;save();setTimeout(desk,900)},300)}},90)}};
+    $('#pclog').onclick=()=>{const t='Seun@2026!';let i=0;const box=$('#ppw');$('#pclog').disabled=true;const h=setInterval(()=>{sfx('type');box.textContent='•'.repeat(++i);if(i>=t.length){clearInterval(h);setTimeout(()=>{box.textContent='환영합니다';S.pcOK=1;save();setTimeout(desk,900)},300)}},90)}};
   const desk=()=>{const can=k=>!k||S.ev.includes(k);
     el.innerHTML=`<p style="color:var(--soft);margin:0 0 10px">한서윤의 업무용 노트북. 바탕화면의 아이콘을 눌러 프로그램을 여세요.</p><div class="pc"><div class="dsk"><div class="dicons">${icons.map(i=>`<button class="dic ${can(i[3])?'':'off'}" data-win="${i[0]}" ${can(i[3])?'':'title="아직 조사 전"'}><svg viewBox="0 0 24 24">${i[2]}</svg>${i[1]}</button>`).join('')}</div><div class="win2 ${win?'':'hide'}" id="w2"><div class="wt"><span id="wtt"></span><button data-win="">✕</button></div><div class="wb2" id="wb2"></div></div></div><div class="tbar"><span>⊞</span><span id="tbw"></span><span>11/23 (월) 00:39</span></div></div>`;
     if(win)openWin(win)};
@@ -1370,7 +1370,7 @@ document.addEventListener('click',e=>{if(!$('#v-film')||$('#v-film').classList.c
 /* ---------- stage mission popup ---------- */
 function showMission(id){const i=SI(id);if(i<0||cleared(id))return;const s=STG[i];S.mp=S.mp||[];if(!S.mp.includes(id)){S.mp.push(id);save()}
   $('#stage-in').innerHTML=`<div class="kick">STAGE ${i+1} / ${STG.length} · CHAPTER ${s[1]+1} · ${esc(CHP[s[1]].t)}</div><div class="mpop"><span class="ic"><svg viewBox="0 0 24 24">${ICON[EV[id].k]}</svg></span><div><small>새 증거</small><b>${esc(EV[id].t)}</b><span>${esc(EV[id].s)}</span></div></div><div class="mq"><small>단서 미션</small><p>${esc(s[3])}</p></div><div class="acts" style="justify-content:center"><button class="pri" id="s-go">수사 시작</button></div>`;
-  $('#stage').classList.remove('hide');pendingNext=null;sfx('new')}
+  $('#stage').classList.remove('hide');pendingNext=null}
 
 /* ---------- deduction step ---------- */
 const DED={
